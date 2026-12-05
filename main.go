@@ -7,6 +7,6 @@ import (
 
 func main() {
 	max, min := day01.Sol(day01.Read())
-	fmt.Printf("Answer min: %d, max: %d", min, max)
+	fmt.Printf("Answer min: %d, max: %d\n", min, max)
 }
 

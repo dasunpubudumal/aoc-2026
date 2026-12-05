@@ -5,7 +5,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"fmt"
 )
 
 //go:embed input/input.txt
