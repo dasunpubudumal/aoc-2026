@@ -1,6 +1,6 @@
 package main
 
 import (
-	// "github.com/dasunpubudumal/aoc-2026/day01"
+	"github.com/dasunpubudumal/aoc-2026/day01"
 )
 
