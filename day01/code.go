@@ -5,16 +5,20 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"fmt"
 )
 
 //go:embed input/input.txt
 var s string
 
-func sol(in []string) int {
+func Sol(in []string) (int, int) {
 	m := make(map[int]int)
 
 	for _, id := range in {
-		num, _ := strconv.Atoi(id)
+		num, err := strconv.Atoi(id)
+		if err != nil {
+			continue
+		}
 		_, ok := m[num]
 		if !ok {
 			m[num] = 1
@@ -34,10 +38,10 @@ func sol(in []string) int {
         return m[keys[i]] > m[keys[j]]
     })
 
-	return int(keys[0]) * keys[1]* keys[2]
+	return keys[0] * keys[1]* keys[2], keys[len(keys) - 1]* keys[len(keys) - 2]* keys[len(keys) - 3]
 
 }
 
-func read() []string {
+func Read() []string {
 	return strings.Split(strings.Trim(s, ""), "\n")
 }
