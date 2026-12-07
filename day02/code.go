@@ -1,19 +1,40 @@
 package day02
 
 import (
-	"strings"
 	_ "embed"
-	"github.com/dasunpubudumal/aoc-2026/day02"
+	"strings"
 )
 
 //go:embed input/input.txt
 var s string
 
+type Node struct {
+	Val  rune
+	Next *Node
+}
+
 func Sol(in string) int {
+	v := &Node{Val: 'v', Next: nil}
+	b := &Node{Val: 'b', Next: v}
+	g := &Node{Val: 'g', Next: b}
+	y := &Node{Val: 'y', Next: g}
+	o := &Node{Val: 'o', Next: y}
+	head := &Node{Val: 'r', Next: o}
+	v.Next = head
+	curr := head
+	totalMoves := 0
+	for _, char := range in {
+		for {
+			curr = curr.Next
+			totalMoves++
+			if curr.Val == char {
+				break
+			}
+		}
+	}
+	return totalMoves
 }
 
 func Read() string {
-	return strings.Trim(s, "")
+	return strings.TrimSpace(s)
 }
-
-
