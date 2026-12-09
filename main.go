@@ -1,9 +1,11 @@
 package main
 
 import (
+	"fmt"
+
 	"github.com/dasunpubudumal/aoc-2026/day03"
 )
 
 func main() {
-	day03.Sol()
+	fmt.Printf("Ans: %d\n", day03.Sol())
 }
