@@ -24,8 +24,10 @@ func Sol() int {
 				continue
 			}
 			a, b := trees[i], trees[j]
+			// row and column dists
 			dr, dc := b.Row-a.Row, b.Column-a.Column
 			// rotate (dr, dc) by 90°: (-dc, dr)
+			// so, new point is b + (-dc + dr)
 			c := Point{Row: b.Row - dc, Column: b.Column + dr}
 			d := Point{Row: a.Row - dc, Column: a.Column + dr}
 			if isTree[c] && isTree[d] {
