@@ -7,6 +7,6 @@ import (
 )
 
 func main() {
-	ans := day02.Sol(day02.Read())
-	fmt.Printf("Answer ans: %d", ans)
+	ans := day02.SolPart2(day02.Read())
+	fmt.Printf("Answer ans: %d\n", ans)
 }

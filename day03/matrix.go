@@ -1,0 +1,85 @@
+package day03
+
+import (
+	"fmt"
+	"math"
+	"slices"
+	"strings"
+)
+
+type Point struct {
+	Row, Column int
+}
+
+type Matrix struct {
+	Rows [][]rune
+}
+
+func NewMatrix(input string) *Matrix {
+	splitString := strings.Split(input, "\n")
+	rows := [][]rune{}
+	for _, row := range splitString {
+		rows = append(rows, []rune(strings.TrimSpace(row)))
+	}
+	return &Matrix{
+		Rows: rows,
+	}
+}
+
+func (m *Matrix) Display() string {
+	var sb strings.Builder
+	for i := range m.Rows {
+		fmt.Fprintf(&sb, "%s\n", string(m.Rows[i]))
+	}
+	return sb.String()
+}
+
+func (m *Matrix) Get(point Point) rune {
+	return m.Rows[point.Column][point.Row]
+}
+
+func (m *Matrix) GetRow(row int) []rune {
+	return m.Rows[row]
+}
+
+func (m *Matrix) GetColumn(column int) []rune {
+	out := []rune{}
+	for i := range m.Rows {
+		out = append(out, m.Rows[column][i])
+	}
+	return out
+}
+
+// Finds the target value in a given row and returns the column indexes of where the value is.
+func (m *Matrix) FindInRow(rowId int, target rune) []int {
+	columns := []int{}
+	row := m.GetRow(rowId)
+	for i := range row {
+		if row[i] == target {
+			columns = append(columns, i)
+		}
+	}
+	slices.Sort(columns)
+	return columns
+}
+
+// Finds the target value in a given column and returns the row indexes of where the value is.
+func (m *Matrix) FindInColumn(colId int, target rune) []int {
+	rows := []int{}
+	column := m.GetColumn(colId)
+	for i := range column {
+		if column[i] == target {
+			rows = append(rows, i)
+		}
+	}
+	slices.Sort(rows)
+	return rows
+}
+
+func (m *Matrix) HorizontalDistance(p1, p2 Point) int {
+	return int(math.Abs(float64(p1.Column) - float64(p2.Column)))
+}
+
+func (m *Matrix) VerticalDistance(p1, p2 Point) int {
+	return int(math.Abs(float64(p1.Row) - float64(p2.Row)))
+}
