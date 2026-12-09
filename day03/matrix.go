@@ -29,12 +29,15 @@ func NewMatrix(input string) *Matrix {
 	}
 }
 
-func (m *Matrix) Display() string {
+func (m *Matrix) Display() {
 	var sb strings.Builder
 	for i := range m.Rows {
-		fmt.Fprintf(&sb, "%s\n", string(m.Rows[i]))
+		fmt.Fprintf(&sb, "%s", string(m.Rows[i]))
+		if i < len(m.Rows)-1 {
+			fmt.Fprintf(&sb, "%s", "\n")
+		}
 	}
-	return sb.String()
+	fmt.Println(sb.String())
 }
 
 func (m *Matrix) Get(point Point) rune {
