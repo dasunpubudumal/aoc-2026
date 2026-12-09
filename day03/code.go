@@ -10,9 +10,6 @@ var s string
 
 func Sol() int {
 	matrix := NewMatrix(Read())
-	matrix.Display()
-	matrix.DisplayDimensions()
-
 	rows, _ := matrix.Dimensions()
 	count := 0
 

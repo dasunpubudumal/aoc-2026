@@ -107,3 +107,20 @@ func (m *Matrix) DisplayDimensions() {
 	r, c := m.Dimensions()
 	fmt.Printf("(%d x %d)\n", r, c)
 }
+
+func (m *Matrix) GetTrees(point rune) []*Point {
+	r, c := m.Dimensions()
+	trees := []*Point{}
+	for i := range r {
+		for j := range c {
+			p := &Point{
+				Row:    i,
+				Column: j,
+			}
+			if m.Get(p) == '#' {
+				trees = append(trees, p)
+			}
+		}
+	}
+	return trees
+}
