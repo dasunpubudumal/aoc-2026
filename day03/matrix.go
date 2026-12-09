@@ -19,6 +19,9 @@ func NewMatrix(input string) *Matrix {
 	splitString := strings.Split(input, "\n")
 	rows := [][]rune{}
 	for _, row := range splitString {
+		if len(strings.TrimSpace(row)) == 0 {
+			continue
+		}
 		rows = append(rows, []rune(strings.TrimSpace(row)))
 	}
 	return &Matrix{
@@ -82,4 +85,13 @@ func (m *Matrix) HorizontalDistance(p1, p2 Point) int {
 
 func (m *Matrix) VerticalDistance(p1, p2 Point) int {
 	return int(math.Abs(float64(p1.Row) - float64(p2.Row)))
+}
+
+func (m *Matrix) Dimensions() (int, int) {
+	return len(m.Rows), len(m.Rows[0])
+}
+
+func (m *Matrix) DisplayDimensions() {
+	r, c := m.Dimensions()
+	fmt.Printf("(%d x %d)\n", r, c)
 }

@@ -2,13 +2,16 @@ package day03
 
 import (
 	_ "embed"
+	"fmt"
 )
 
 //go:embed input/input.txt
 var s string
 
-func Sol(in []string) (int, int) {
-	return 0, 0
+func Sol() {
+	matrix := NewMatrix(Read())
+	fmt.Println(matrix.Display())
+	matrix.DisplayDimensions()
 }
 
 func Read() string {
