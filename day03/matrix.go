@@ -1,6 +1,7 @@
 package day03
 
 import (
+	"errors"
 	"fmt"
 	"math"
 	"slices"
@@ -82,12 +83,20 @@ func (m *Matrix) FindInColumn(colId int, target rune) []int {
 	return rows
 }
 
-func (m *Matrix) HorizontalDistance(p1, p2 Point) int {
-	return int(math.Abs(float64(p1.Column) - float64(p2.Column)))
+func (m *Matrix) HorizontalDistance(p1, p2 Point) (int, error) {
+	r, c := m.Dimensions()
+	if p1.Row > r || p2.Row > r || p1.Column > c || p2.Column > c {
+		return 0, errors.New("Point overflow.")
+	}
+	return int(math.Abs(float64(p1.Column) - float64(p2.Column))), nil
 }
 
-func (m *Matrix) VerticalDistance(p1, p2 Point) int {
-	return int(math.Abs(float64(p1.Row) - float64(p2.Row)))
+func (m *Matrix) VerticalDistance(p1, p2 Point) (int, error) {
+	r, c := m.Dimensions()
+	if p1.Row > r || p2.Row > r || p1.Column > c || p2.Column > c {
+		return 0, errors.New("Point overflow.")
+	}
+	return int(math.Abs(float64(p1.Row) - float64(p2.Row))), nil
 }
 
 func (m *Matrix) Dimensions() (int, int) {

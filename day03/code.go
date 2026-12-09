@@ -12,6 +12,12 @@ func Sol() {
 	matrix.Display()
 	matrix.DisplayDimensions()
 
+	rows, columns := matrix.Dimensions()
+
+	for row := range rows {
+		idxesFound := matrix.FindInRow(row, '#')
+	}
+
 }
 
 func Read() string {
