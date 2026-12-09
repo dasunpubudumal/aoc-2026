@@ -12,6 +12,23 @@ type Point struct {
 	Row, Column int
 }
 
+type Vector struct {
+	X *Point
+	Y *Point
+}
+
+func (v *Vector) Abs() int {
+	i := v.X
+	j := v.Y
+	return int(math.Pow(float64(i.Row)-float64(j.Row), 2) + math.Pow(float64(i.Column)-float64(j.Column), 2))
+}
+
+func (v *Vector) Dot(x *Vector) int {
+	dr1, dc1 := v.Y.Row-v.X.Row, v.Y.Column-v.X.Column
+	dr2, dc2 := x.Y.Row-x.X.Row, x.Y.Column-x.X.Column
+	return dr1*dr2 + dc1*dc2
+}
+
 type Matrix struct {
 	Rows [][]rune
 }
@@ -52,7 +69,7 @@ func (m *Matrix) GetRow(row int) []rune {
 func (m *Matrix) GetColumn(column int) []rune {
 	out := []rune{}
 	for i := range m.Rows {
-		out = append(out, m.Rows[column][i])
+		out = append(out, m.Rows[i][column])
 	}
 	return out
 }

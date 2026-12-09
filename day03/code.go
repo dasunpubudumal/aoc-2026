@@ -10,6 +10,35 @@ var s string
 
 func Sol() int {
 	matrix := NewMatrix(Read())
+	trees := matrix.GetTrees('#')
+	count := 0
+
+	isTree := map[Point]bool{}
+	for _, t := range trees {
+		isTree[*t] = true
+	}
+
+	for i := range trees {
+		for j := range trees {
+			if i == j {
+				continue
+			}
+			a, b := trees[i], trees[j]
+			dr, dc := b.Row-a.Row, b.Column-a.Column
+			// rotate (dr, dc) by 90°: (-dc, dr)
+			c := Point{Row: b.Row - dc, Column: b.Column + dr}
+			d := Point{Row: a.Row - dc, Column: a.Column + dr}
+			if isTree[c] && isTree[d] {
+				count++
+			}
+		}
+	}
+	return count / 4
+
+}
+
+func SolPart1() int {
+	matrix := NewMatrix(Read())
 	rows, _ := matrix.Dimensions()
 	count := 0
 
