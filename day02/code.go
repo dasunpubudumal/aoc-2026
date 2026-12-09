@@ -23,24 +23,27 @@ func Sol(in string) int {
 	v.Next = head
 	curr := head
 	totalMoves := 0
-	// For each input rune
+	// For each input rune. This is for a fixed input.
 	for _, char := range in {
 		// Find the number of moves required to reach the input rune from unending sequence roygbv
-		totalMoves, curr = Find(curr, totalMoves, char)
+		moves, currTemp := Find(curr, char)
+		totalMoves += moves
+		curr = currTemp
 	}
 	return totalMoves
 }
 
-func Find(curr *Node, totalMoves int, char rune) (int, *Node) {
+func Find(curr *Node, char rune) (int, *Node) {
+	moves := 0
 	for {
 		// Move through the unending sequence
 		curr = curr.Next
-		totalMoves++
+		moves++
 		if curr.Val == char {
 			break
 		}
 	}
-	return totalMoves, curr
+	return moves, curr
 }
 
 func Read() string {
