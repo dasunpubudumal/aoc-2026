@@ -27,7 +27,7 @@ type Machine struct {
 }
 
 func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
-	operationsSplit := strings.Split(operations, " ")
+	operationsSplit := strings.Fields(operations)
 	out := []*Operation{}
 	for _, op := range operationsSplit {
 		opr, err := m.DetectOperation(op)
@@ -43,7 +43,7 @@ func (m *Machine) DetectOperation(operation string) (*Operation, error) {
 	appendPattern := regexp.MustCompile(`\[\d\]`)
 	multiplyPattern := regexp.MustCompile(`\[\*\d\]`)
 	dividePattern := regexp.MustCompile(`\[/\d\]`)
-	replacePattern := regexp.MustCompile(`\[\d->\d\]`)
+	replacePattern := regexp.MustCompile(`\[(\d+)->(\d+)\]`)
 	octalPattern := regexp.MustCompile(`\[oct\]`)
 	backspacePattern := regexp.MustCompile(`\[bksp\]`)
 
@@ -72,24 +72,24 @@ func (m *Machine) DetectOperation(operation string) (*Operation, error) {
 	}
 
 	if replacePattern.Match([]byte(operation)) {
-		matches := dividePattern.FindAllString(operation, -1)
+		matches := replacePattern.FindStringSubmatch(operation)
 		return &Operation{
 			Code:  Replace,
-			Digit: fmt.Sprintf("%s,%s", matches[0], matches[1]),
+			Digit: fmt.Sprintf("%s,%s", matches[1], matches[2]),
 		}, nil
 	}
 
 	if octalPattern.Match([]byte(operation)) {
 		return &Operation{
 			Code:  Oct,
-			Digit: "",
+			Digit: "oct",
 		}, nil
 	}
 
 	if backspacePattern.Match([]byte(operation)) {
 		return &Operation{
 			Code:  Backspace,
-			Digit: "",
+			Digit: "bksp",
 		}, nil
 	}
 

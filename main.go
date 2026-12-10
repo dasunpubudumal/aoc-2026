@@ -1,11 +1,9 @@
 package main
 
 import (
-	"fmt"
-
-	"github.com/dasunpubudumal/aoc-2026/day03"
+	"github.com/dasunpubudumal/aoc-2026/day05"
 )
 
 func main() {
-	fmt.Printf("Ans: %d\n", day03.Sol())
+	day05.Sol()
 }

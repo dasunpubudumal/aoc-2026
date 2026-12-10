@@ -3,6 +3,7 @@ package day05
 import (
 	_ "embed"
 	"fmt"
+	"strings"
 )
 
 //go:embed input/input.txt
@@ -15,11 +16,12 @@ func Sol() {
 	if err != nil {
 		fmt.Println("Error!")
 	}
+	fmt.Printf("Len ops: %d\n", len(ops))
 	for _, op := range ops {
-		fmt.Printf("%d", op.Digit)
+		fmt.Printf("%s\n", op.Digit)
 	}
 }
 
 func Read() string {
-	return s
+	return strings.TrimSpace(s)
 }
