@@ -35,9 +35,9 @@ func combinationsWithRep[T any](items []T, k int) [][]T {
 	return result
 }
 
-func Sol() {
+func SolPartOne() {
 	machine := NewMachine()
-	machine.PerformFromString(Read())
+	machine.Perform(Read())
 }
 
 func Read() string {

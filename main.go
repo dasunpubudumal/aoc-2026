@@ -5,5 +5,5 @@ import (
 )
 
 func main() {
-	day05.Sol()
+	day05.SolPartOne()
 }

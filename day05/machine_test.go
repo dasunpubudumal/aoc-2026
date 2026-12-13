@@ -30,12 +30,12 @@ func TestMachine(t *testing.T) {
 	}
 	for operations, output := range results {
 		machine := NewMachine()
-		ops, err := machine.GetOperations(operations)
+		ops, err := machine.getOperations(operations)
 		if err != nil {
 			t.Errorf("Error in getting operations.")
 		}
 		want := output
-		machine.PerformAll(ops)
+		machine.performAll(ops)
 		got := machine.GetValue()
 		if want != got {
 			t.Errorf("Want := %s, got := %s\n", want, got)
@@ -45,7 +45,7 @@ func TestMachine(t *testing.T) {
 
 func TestMachineAppendOperation(t *testing.T) {
 	machine := NewMachine()
-	ops, err := machine.GetOperations("[2]")
+	ops, err := machine.getOperations("[2]")
 	if err != nil {
 		t.Errorf("Error in getting operations.")
 	}
@@ -58,12 +58,12 @@ func TestMachineAppendOperation(t *testing.T) {
 
 func TestMachineMultiplyOperation(t *testing.T) {
 	machine := NewMachine()
-	ops, err := machine.GetOperations("[2] [*2]")
+	ops, err := machine.getOperations("[2] [*2]")
 	if err != nil {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "4"
-	machine.PerformAll(ops)
+	machine.performAll(ops)
 	got := machine.GetValue()
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
@@ -72,7 +72,7 @@ func TestMachineMultiplyOperation(t *testing.T) {
 
 func TestMachineDivideOperation(t *testing.T) {
 	machine := NewMachine()
-	ops, err := machine.GetOperations("[2] [/2]")
+	ops, err := machine.getOperations("[2] [/2]")
 	if err != nil {
 		t.Errorf("Error in getting operations.")
 	}
@@ -86,12 +86,12 @@ func TestMachineDivideOperation(t *testing.T) {
 
 func TestMachineOctalOperation(t *testing.T) {
 	machine := NewMachine()
-	ops, err := machine.GetOperations("[1] [2] [3] [oct]")
+	ops, err := machine.getOperations("[1] [2] [3] [oct]")
 	if err != nil {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "173"
-	machine.PerformAll(ops)
+	machine.performAll(ops)
 	got := machine.GetValue()
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
@@ -100,12 +100,12 @@ func TestMachineOctalOperation(t *testing.T) {
 
 func TestMachineBackspaceOperation(t *testing.T) {
 	machine := NewMachine()
-	ops, err := machine.GetOperations("[1] [2] [3] [oct] [bksp]")
+	ops, err := machine.getOperations("[1] [2] [3] [oct] [bksp]")
 	if err != nil {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "17"
-	machine.PerformAll(ops)
+	machine.performAll(ops)
 	got := machine.GetValue()
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
@@ -114,12 +114,12 @@ func TestMachineBackspaceOperation(t *testing.T) {
 
 func TestMachineBackspaceOperationWhenValueIsEmpty(t *testing.T) {
 	machine := NewMachine()
-	ops, err := machine.GetOperations("[bksp] [bksp] [bksp]")
+	ops, err := machine.getOperations("[bksp] [bksp] [bksp]")
 	if err != nil {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "0"
-	machine.PerformAll(ops)
+	machine.performAll(ops)
 	got := machine.GetValue()
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
@@ -128,7 +128,7 @@ func TestMachineBackspaceOperationWhenValueIsEmpty(t *testing.T) {
 
 func TestMachineShiftOperation(t *testing.T) {
 	machine := NewMachine()
-	ops, err := machine.GetOperations("[0->9]")
+	ops, err := machine.getOperations("[0->9]")
 	if err != nil {
 		t.Errorf("Error in getting operations.")
 	}

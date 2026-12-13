@@ -48,24 +48,24 @@ func NewMachine() *Machine {
 	}
 }
 
-func (m *Machine) SetValue(value string) {
+func (m *Machine) setValue(value string) {
 	m.value = value
 }
 
-func (m *Machine) ResetValue() {
+func (m *Machine) resetValue() {
 	m.value = "0"
 }
 
-func (m *Machine) PerformAll(operations []*Operation) {
+func (m *Machine) performAll(operations []*Operation) {
 	for _, op := range operations {
 		m.PerformOperation(op)
 	}
 }
 
-func (m *Machine) PerformFromString(operations string) int {
+func (m *Machine) Perform(operations string) int {
 	outputs := make(map[int]bool)
 	displayOutputs := make(map[int]string)
-	ops, err := m.GetOperations(Read())
+	ops, err := m.getOperations(Read())
 	if err != nil {
 		fmt.Println("Error!")
 	}
@@ -73,15 +73,15 @@ func (m *Machine) PerformFromString(operations string) int {
 		fmt.Printf("%s\n", op.Digit)
 	}
 	performLocal := func(operations []*Operation) {
-		m.PerformAll(operations)
+		m.performAll(operations)
 		out, _ := strconv.Atoi(m.GetValue())
 		_, ok := outputs[out]
 		if !ok {
 			outputs[out] = true
 			val, _ := strconv.Atoi(m.GetValue())
-			displayOutputs[val] = m.GetRawOperations(operations)
+			displayOutputs[val] = m.getRawOperations(operations)
 		}
-		m.ResetValue()
+		m.resetValue()
 	}
 
 	sortAndPrintDisplayedOutputs := func(displayedOutputs map[int]string) {
@@ -138,30 +138,30 @@ func (m *Machine) PerformOperation(operation *Operation) string {
 	switch code := operation.Code; code {
 	case Append:
 		val := m.append(operation.Digit)
-		m.SetValue(val)
+		m.setValue(val)
 		return val
 	case Mutliply:
 		val := m.multiply(operation.Digit)
-		m.SetValue(val)
+		m.setValue(val)
 		return val
 	case Divide:
 		val := m.divide(operation.Digit)
-		m.SetValue(val)
+		m.setValue(val)
 		return val
 	case Replace:
 		d := operation.Digit
 		split := strings.Split(d, ",")
 		one, two := split[0], split[1]
 		val := m.replace(one, two)
-		m.SetValue(val)
+		m.setValue(val)
 		return val
 	case Oct:
 		val := m.octal()
-		m.SetValue(val)
+		m.setValue(val)
 		return val
 	case Backspace:
 		val := m.backspace()
-		m.SetValue(val)
+		m.setValue(val)
 		return val
 	default:
 		return ""
@@ -170,7 +170,7 @@ func (m *Machine) PerformOperation(operation *Operation) string {
 
 func (m *Machine) append(digit string) string {
 	if m.GetValue() == "0" {
-		m.SetValue(digit)
+		m.setValue(digit)
 		return digit
 	}
 	return fmt.Sprintf("%s%s", m.GetValue(), digit)
@@ -204,15 +204,15 @@ func (m *Machine) backspace() string {
 	return m.GetValue()[:len(m.GetValue())-1]
 }
 
-func (m *Machine) GetRawOperations(operations []*Operation) string {
+func (m *Machine) getRawOperations(operations []*Operation) string {
 	var sb strings.Builder
 	for _, op := range operations {
-		sb.WriteString(m.GetRawOperation(op))
+		sb.WriteString(m.getRawOperation(op))
 	}
 	return sb.String()
 }
 
-func (m *Machine) GetRawOperation(operation *Operation) string {
+func (m *Machine) getRawOperation(operation *Operation) string {
 	switch operation.Code {
 	case Append:
 		return fmt.Sprintf("[%s]", operation.Digit)
@@ -233,11 +233,11 @@ func (m *Machine) GetRawOperation(operation *Operation) string {
 	}
 }
 
-func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
+func (m *Machine) getOperations(operations string) ([]*Operation, error) {
 	operationsSplit := strings.Fields(operations)
 	out := []*Operation{}
 	for _, op := range operationsSplit {
-		opr, err := m.DetectOperation(op)
+		opr, err := m.detectOperation(op)
 		if err != nil {
 			return nil, errors.New("Error in detecting operation")
 		}
@@ -250,7 +250,7 @@ func (m *Machine) GetValue() string {
 	return m.value
 }
 
-func (m *Machine) DetectOperation(operation string) (*Operation, error) {
+func (m *Machine) detectOperation(operation string) (*Operation, error) {
 
 	appendPattern := regexp.MustCompile(`\[(\d)\]`)
 	multiplyPattern := regexp.MustCompile(`\[\*(\d)\]`)
