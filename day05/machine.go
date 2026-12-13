@@ -34,6 +34,12 @@ func NewMachine() *Machine {
 	}
 }
 
+func (m *Machine) PerformAll(operations []*Operation) {
+	for _, op := range operations {
+		m.Perform(op)
+	}
+}
+
 func (m *Machine) Perform(operation *Operation) string {
 	switch code := operation.Code; code {
 	case Append:
@@ -70,6 +76,7 @@ func (m *Machine) Perform(operation *Operation) string {
 
 func (m *Machine) append(digit string) string {
 	if m.Value == "0" {
+		m.Value = digit
 		return digit
 	}
 	return fmt.Sprintf("%s%s", m.Value, digit)
@@ -114,6 +121,10 @@ func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
 		out = append(out, opr)
 	}
 	return out, nil
+}
+
+func (m *Machine) GetValue() string {
+	return m.Value
 }
 
 func (m *Machine) DetectOperation(operation string) (*Operation, error) {

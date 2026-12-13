@@ -1,6 +1,7 @@
 package day05
 
 import (
+	"fmt"
 	"testing"
 )
 
@@ -26,6 +27,35 @@ func TestMachineMultiplyOperation(t *testing.T) {
 	want := "4"
 	machine.Perform(ops[0])
 	got := machine.Perform(ops[1])
+	if want != got {
+		t.Errorf("Want := %s, got := %s\n", want, got)
+	}
+}
+
+func TestMachineDivideOperation(t *testing.T) {
+	machine := NewMachine()
+	ops, err := machine.GetOperations("[2] [/2]")
+	if err != nil {
+		t.Errorf("Error in getting operations.")
+	}
+	want := "1"
+	machine.Perform(ops[0])
+	got := machine.Perform(ops[1])
+	if want != got {
+		t.Errorf("Want := %s, got := %s\n", want, got)
+	}
+}
+
+func TestMachineOctalOperation(t *testing.T) {
+	machine := NewMachine()
+	ops, err := machine.GetOperations("[1] [2] [3] [oct]")
+	if err != nil {
+		t.Errorf("Error in getting operations.")
+	}
+	want := "173"
+	machine.PerformAll(ops)
+	fmt.Printf("Current value: %s\n", machine.GetValue())
+	got := machine.GetValue()
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
 	}
