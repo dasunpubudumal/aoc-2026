@@ -58,7 +58,7 @@ func (m *Machine) ResetValue() {
 
 func (m *Machine) PerformAll(operations []*Operation) {
 	for _, op := range operations {
-		m.Perform(op)
+		m.PerformOperation(op)
 	}
 }
 
@@ -134,7 +134,7 @@ func (m *Machine) PerformFromString(operations string) int {
 	return sumOutputs(outputs)
 }
 
-func (m *Machine) Perform(operation *Operation) string {
+func (m *Machine) PerformOperation(operation *Operation) string {
 	switch code := operation.Code; code {
 	case Append:
 		val := m.append(operation.Digit)

@@ -50,7 +50,7 @@ func TestMachineAppendOperation(t *testing.T) {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "2"
-	got := machine.Perform(ops[0])
+	got := machine.PerformOperation(ops[0])
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
 	}
@@ -77,8 +77,8 @@ func TestMachineDivideOperation(t *testing.T) {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "1"
-	machine.Perform(ops[0])
-	got := machine.Perform(ops[1])
+	machine.PerformOperation(ops[0])
+	got := machine.PerformOperation(ops[1])
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
 	}
@@ -133,7 +133,7 @@ func TestMachineShiftOperation(t *testing.T) {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "9"
-	got := machine.Perform(ops[0])
+	got := machine.PerformOperation(ops[0])
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
 	}
