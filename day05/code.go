@@ -18,10 +18,8 @@ func combinationsWithRep[T any](items []T, k int) [][]T {
 	if len(items) == 0 {
 		return nil
 	}
-
 	var result [][]T
 	current := make([]T, k)
-
 	var backtrack func(pos, start int)
 	backtrack = func(pos, _ int) {
 		if pos == k {
@@ -35,7 +33,6 @@ func combinationsWithRep[T any](items []T, k int) [][]T {
 			backtrack(pos+1, 0)
 		}
 	}
-
 	backtrack(0, 0)
 	return result
 }
