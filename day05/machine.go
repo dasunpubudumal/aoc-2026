@@ -7,6 +7,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/dasunpubudumal/aoc-2026/utils"
 )
 
 type OperationCode int
@@ -108,7 +110,7 @@ func (m *Machine) Perform(operations string) int {
 
 	// // One by one combinations
 	if len(ops) > 0 {
-		genThree := utils.combinationsWithRep(ops, 1)
+		genThree := utils.CombinationsWithRep(ops, 1)
 		for _, operations := range genThree {
 			performLocal(operations)
 		}
@@ -116,7 +118,7 @@ func (m *Machine) Perform(operations string) int {
 
 	// Combinations of three items
 	if len(ops) > 2 {
-		genThree := combinationsWithRep(ops, 2)
+		genThree := utils.CombinationsWithRep(ops, 2)
 		for _, operations := range genThree {
 			performLocal(operations)
 		}
@@ -124,7 +126,7 @@ func (m *Machine) Perform(operations string) int {
 
 	// Combinations of three items
 	if len(ops) > 3 {
-		genThree := combinationsWithRep(ops, 3)
+		genThree := utils.CombinationsWithRep(ops, 3)
 		for _, operations := range genThree {
 			performLocal(operations)
 		}
