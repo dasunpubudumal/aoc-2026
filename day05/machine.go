@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -59,6 +60,78 @@ func (m *Machine) PerformAll(operations []*Operation) {
 	for _, op := range operations {
 		m.Perform(op)
 	}
+}
+
+func (m *Machine) PerformFromString(operations string) int {
+	outputs := make(map[int]bool)
+	displayOutputs := make(map[int]string)
+	ops, err := m.GetOperations(Read())
+	if err != nil {
+		fmt.Println("Error!")
+	}
+	for _, op := range ops {
+		fmt.Printf("%s\n", op.Digit)
+	}
+	performLocal := func(operations []*Operation) {
+		m.PerformAll(operations)
+		out, _ := strconv.Atoi(m.GetValue())
+		_, ok := outputs[out]
+		if !ok {
+			outputs[out] = true
+			val, _ := strconv.Atoi(m.GetValue())
+			displayOutputs[val] = m.GetRawOperations(operations)
+		}
+		m.ResetValue()
+	}
+
+	sortAndPrintDisplayedOutputs := func(displayedOutputs map[int]string) {
+		keys := make([]int, 0, len(displayOutputs))
+		for k := range displayOutputs {
+			keys = append(keys, k)
+		}
+		sort.Ints(keys)
+		for _, k := range keys {
+			if k != 0 {
+				fmt.Printf("%d: %s\n", k, displayOutputs[k])
+			}
+		}
+	}
+
+	sumOutputs := func(outputs map[int]bool) int {
+		total := 0
+		for k := range outputs {
+			total += k
+		}
+		fmt.Printf("Total = %d\n", total)
+		return total
+	}
+
+	// // One by one combinations
+	if len(ops) > 0 {
+		genThree := combinationsWithRep(ops, 1)
+		for _, operations := range genThree {
+			performLocal(operations)
+		}
+	}
+
+	// Combinations of three items
+	if len(ops) > 2 {
+		genThree := combinationsWithRep(ops, 2)
+		for _, operations := range genThree {
+			performLocal(operations)
+		}
+	}
+
+	// Combinations of three items
+	if len(ops) > 3 {
+		genThree := combinationsWithRep(ops, 3)
+		for _, operations := range genThree {
+			performLocal(operations)
+		}
+	}
+
+	sortAndPrintDisplayedOutputs(displayOutputs)
+	return sumOutputs(outputs)
 }
 
 func (m *Machine) Perform(operation *Operation) string {
