@@ -1,7 +1,6 @@
 package day05
 
 import (
-	"fmt"
 	"testing"
 )
 
@@ -54,7 +53,20 @@ func TestMachineOctalOperation(t *testing.T) {
 	}
 	want := "173"
 	machine.PerformAll(ops)
-	fmt.Printf("Current value: %s\n", machine.GetValue())
+	got := machine.GetValue()
+	if want != got {
+		t.Errorf("Want := %s, got := %s\n", want, got)
+	}
+}
+
+func TestMachineBackspaceOperation(t *testing.T) {
+	machine := NewMachine()
+	ops, err := machine.GetOperations("[1] [2] [3] [oct] [bksp]")
+	if err != nil {
+		t.Errorf("Error in getting operations.")
+	}
+	want := "17"
+	machine.PerformAll(ops)
 	got := machine.GetValue()
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
