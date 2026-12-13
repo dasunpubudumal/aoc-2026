@@ -24,8 +24,8 @@ func TestMachineMultiplyOperation(t *testing.T) {
 		t.Errorf("Error in getting operations.")
 	}
 	want := "4"
-	machine.Perform(ops[0])
-	got := machine.Perform(ops[1])
+	machine.PerformAll(ops)
+	got := machine.GetValue()
 	if want != got {
 		t.Errorf("Want := %s, got := %s\n", want, got)
 	}
