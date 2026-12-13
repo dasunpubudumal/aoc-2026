@@ -25,13 +25,17 @@ const (
 )
 
 type Machine struct {
-	Value string
+	value string
 }
 
 func NewMachine() *Machine {
 	return &Machine{
-		Value: "0",
+		value: "0",
 	}
+}
+
+func (m *Machine) SetValue(value string) {
+	m.value = value
 }
 
 func (m *Machine) PerformAll(operations []*Operation) {
@@ -44,30 +48,30 @@ func (m *Machine) Perform(operation *Operation) string {
 	switch code := operation.Code; code {
 	case Append:
 		val := m.append(operation.Digit)
-		m.Value = val
+		m.SetValue(val)
 		return val
 	case Mutliply:
 		val := m.multiply(operation.Digit)
-		m.Value = val
+		m.SetValue(val)
 		return val
 	case Divide:
 		val := m.divide(operation.Digit)
-		m.Value = val
+		m.SetValue(val)
 		return val
 	case Replace:
 		d := operation.Digit
 		split := strings.Split(d, ",")
 		one, two := split[0], split[1]
 		val := m.replace(one, two)
-		m.Value = val
+		m.SetValue(val)
 		return val
 	case Oct:
 		val := m.octal()
-		m.Value = val
+		m.SetValue(val)
 		return val
 	case Backspace:
 		val := m.backspace()
-		m.Value = val
+		m.SetValue(val)
 		return val
 	default:
 		return ""
@@ -75,39 +79,39 @@ func (m *Machine) Perform(operation *Operation) string {
 }
 
 func (m *Machine) append(digit string) string {
-	if m.Value == "0" {
-		m.Value = digit
+	if m.GetValue() == "0" {
+		m.SetValue(digit)
 		return digit
 	}
-	return fmt.Sprintf("%s%s", m.Value, digit)
+	return fmt.Sprintf("%s%s", m.GetValue(), digit)
 }
 
 func (m *Machine) multiply(digit string) string {
-	value, _ := strconv.Atoi(m.Value)
+	value, _ := strconv.Atoi(m.GetValue())
 	intDigit, _ := strconv.Atoi(digit)
 	return strconv.Itoa(value * intDigit)
 }
 
 func (m *Machine) divide(digit string) string {
-	value, _ := strconv.Atoi(m.Value)
+	value, _ := strconv.Atoi(m.GetValue())
 	intDigit, _ := strconv.Atoi(digit)
 	return strconv.Itoa(value / intDigit)
 }
 
 func (m *Machine) replace(from string, to string) string {
-	return strings.ReplaceAll(m.Value, from, to)
+	return strings.ReplaceAll(m.GetValue(), from, to)
 }
 
 func (m *Machine) octal() string {
-	value, _ := strconv.Atoi(m.Value)
+	value, _ := strconv.Atoi(m.GetValue())
 	return strconv.FormatInt(int64(value), 8)
 }
 
 func (m *Machine) backspace() string {
-	if len(m.Value) == 1 {
+	if len(m.GetValue()) == 1 {
 		return "0"
 	}
-	return m.Value[:len(m.Value)-1]
+	return m.GetValue()[:len(m.GetValue())-1]
 }
 
 func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
@@ -124,7 +128,7 @@ func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
 }
 
 func (m *Machine) GetValue() string {
-	return m.Value
+	return m.value
 }
 
 func (m *Machine) DetectOperation(operation string) (*Operation, error) {
