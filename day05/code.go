@@ -54,76 +54,65 @@ func Sol() {
 
 	displayOutputs := make(map[int]string)
 
+	performLocal := func(operations []*Operation) {
+		machine.PerformAll(operations)
+		out, _ := strconv.Atoi(machine.GetValue())
+		_, ok := outputs[out]
+		if !ok {
+			outputs[out] = true
+			val, _ := strconv.Atoi(machine.GetValue())
+			displayOutputs[val] = machine.GetRawOperations(operations)
+		}
+		machine.ResetValue()
+	}
+
+	sortAndPrintDisplayedOutputs := func(displayedOutputs map[int]string) {
+		keys := make([]int, 0, len(displayOutputs))
+		for k := range displayOutputs {
+			keys = append(keys, k)
+		}
+		sort.Ints(keys)
+		for _, k := range keys {
+			if k != 0 {
+				fmt.Printf("%d: %s\n", k, displayOutputs[k])
+			}
+		}
+	}
+
+	sumOutputs := func(outputs map[int]bool) {
+		total := 0
+		for k := range outputs {
+			total += k
+		}
+		fmt.Printf("Total = %d\n", total)
+	}
+
 	// // One by one combinations
 	if len(ops) > 0 {
 		genThree := combinationsWithRep(ops, 1)
-		// We get elements like [0, 1, 2], [1, 3, 4], etc.
 		for _, operations := range genThree {
-			// Calculates value for each combination
-			machine.PerformAll(operations)
-			out, _ := strconv.Atoi(machine.GetValue())
-			_, ok := outputs[out]
-			if !ok {
-				outputs[out] = true
-				val, _ := strconv.Atoi(machine.GetValue())
-				displayOutputs[val] = machine.GetRawOperations(operations)
-			}
-			machine.ResetValue()
+			performLocal(operations)
 		}
 	}
 
 	// Combinations of three items
 	if len(ops) > 2 {
 		genThree := combinationsWithRep(ops, 2)
-		// We get elements like [0, 1, 2], [1, 3, 4], etc.
 		for _, operations := range genThree {
-			// Calculates value for each combination
-			machine.PerformAll(operations)
-			out, _ := strconv.Atoi(machine.GetValue())
-			_, ok := outputs[out]
-			if !ok {
-				outputs[out] = true
-				val, _ := strconv.Atoi(machine.GetValue())
-				displayOutputs[val] = machine.GetRawOperations(operations)
-			}
-			machine.ResetValue()
+			performLocal(operations)
 		}
 	}
 
 	// Combinations of three items
 	if len(ops) > 3 {
 		genThree := combinationsWithRep(ops, 3)
-		// We get elements like [0, 1, 2], [1, 3, 4], etc.
 		for _, operations := range genThree {
-			// Calculates value for each combination
-			machine.PerformAll(operations)
-			out, _ := strconv.Atoi(machine.GetValue())
-			_, ok := outputs[out]
-			if !ok {
-				outputs[out] = true
-				val, _ := strconv.Atoi(machine.GetValue())
-				displayOutputs[val] = machine.GetRawOperations(operations)
-			}
-			machine.ResetValue()
+			performLocal(operations)
 		}
 	}
 
-	total := 0
-	for k, _ := range outputs {
-		total += k
-	}
-
-	keys := make([]int, 0, len(displayOutputs))
-	for k := range displayOutputs {
-		keys = append(keys, k)
-	}
-	sort.Ints(keys)
-
-	for _, k := range keys {
-		fmt.Printf("%d: %s\n", k, displayOutputs[k])
-	}
-
-	fmt.Printf("Total = %d\n", total)
+	sortAndPrintDisplayedOutputs(displayOutputs)
+	sumOutputs(outputs)
 
 }
 
