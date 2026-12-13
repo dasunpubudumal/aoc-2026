@@ -1,6 +1,6 @@
 package utils
 
-func combinationsWithRep[T any](items []T, k int) [][]T {
+func CombinationsWithRep[T any](items []T, k int) [][]T {
 	if k <= 0 {
 		return [][]T{{}}
 	}

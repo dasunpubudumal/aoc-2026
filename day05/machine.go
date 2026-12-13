@@ -108,7 +108,7 @@ func (m *Machine) Perform(operations string) int {
 
 	// // One by one combinations
 	if len(ops) > 0 {
-		genThree := combinationsWithRep(ops, 1)
+		genThree := utils.combinationsWithRep(ops, 1)
 		for _, operations := range genThree {
 			performLocal(operations)
 		}
