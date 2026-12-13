@@ -3,6 +3,7 @@ package day05
 import (
 	_ "embed"
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -22,16 +23,16 @@ func combinationsWithRep[T any](items []T, k int) [][]T {
 	current := make([]T, k)
 
 	var backtrack func(pos, start int)
-	backtrack = func(pos, start int) {
+	backtrack = func(pos, _ int) {
 		if pos == k {
 			combo := make([]T, k)
 			copy(combo, current)
 			result = append(result, combo)
 			return
 		}
-		for i := start; i < len(items); i++ {
+		for i := range len(items) {
 			current[pos] = items[i]
-			backtrack(pos+1, i) // pass i (not i+1) to allow repeats
+			backtrack(pos+1, 0)
 		}
 	}
 
@@ -51,18 +52,21 @@ func Sol() {
 		fmt.Printf("%s\n", op.Digit)
 	}
 
+	displayOutputs := make(map[int]string)
+
 	// // One by one combinations
 	if len(ops) > 0 {
 		genThree := combinationsWithRep(ops, 1)
 		// We get elements like [0, 1, 2], [1, 3, 4], etc.
 		for _, operations := range genThree {
-			fmt.Println(machine.GetRawOperations(operations))
 			// Calculates value for each combination
 			machine.PerformAll(operations)
 			out, _ := strconv.Atoi(machine.GetValue())
 			_, ok := outputs[out]
 			if !ok {
 				outputs[out] = true
+				val, _ := strconv.Atoi(machine.GetValue())
+				displayOutputs[val] = machine.GetRawOperations(operations)
 			}
 			machine.ResetValue()
 		}
@@ -73,13 +77,14 @@ func Sol() {
 		genThree := combinationsWithRep(ops, 2)
 		// We get elements like [0, 1, 2], [1, 3, 4], etc.
 		for _, operations := range genThree {
-			fmt.Println(machine.GetRawOperations(operations))
 			// Calculates value for each combination
 			machine.PerformAll(operations)
 			out, _ := strconv.Atoi(machine.GetValue())
 			_, ok := outputs[out]
 			if !ok {
 				outputs[out] = true
+				val, _ := strconv.Atoi(machine.GetValue())
+				displayOutputs[val] = machine.GetRawOperations(operations)
 			}
 			machine.ResetValue()
 		}
@@ -90,13 +95,14 @@ func Sol() {
 		genThree := combinationsWithRep(ops, 3)
 		// We get elements like [0, 1, 2], [1, 3, 4], etc.
 		for _, operations := range genThree {
-			fmt.Println(machine.GetRawOperations(operations))
 			// Calculates value for each combination
 			machine.PerformAll(operations)
 			out, _ := strconv.Atoi(machine.GetValue())
 			_, ok := outputs[out]
 			if !ok {
 				outputs[out] = true
+				val, _ := strconv.Atoi(machine.GetValue())
+				displayOutputs[val] = machine.GetRawOperations(operations)
 			}
 			machine.ResetValue()
 		}
@@ -105,6 +111,16 @@ func Sol() {
 	total := 0
 	for k, _ := range outputs {
 		total += k
+	}
+
+	keys := make([]int, 0, len(displayOutputs))
+	for k := range displayOutputs {
+		keys = append(keys, k)
+	}
+	sort.Ints(keys)
+
+	for _, k := range keys {
+		fmt.Printf("%d: %s\n", k, displayOutputs[k])
 	}
 
 	fmt.Printf("Total = %d\n", total)
