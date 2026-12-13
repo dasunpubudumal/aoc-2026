@@ -3,17 +3,19 @@ package day03
 import (
 	_ "embed"
 	"math"
+
+	"github.com/dasunpubudumal/aoc-2026/utils"
 )
 
 //go:embed input/input.txt
 var s string
 
 func Sol() int {
-	matrix := NewMatrix(Read())
+	matrix := utils.NewMatrix(Read())
 	trees := matrix.GetTrees('#')
 	count := 0
 
-	isTree := map[Point]bool{}
+	isTree := map[utils.Point]bool{}
 	for _, t := range trees {
 		isTree[*t] = true
 	}
@@ -28,8 +30,8 @@ func Sol() int {
 			dr, dc := b.Row-a.Row, b.Column-a.Column
 			// rotate (dr, dc) by 90°: (-dc, dr)
 			// so, new point is b + (-dc + dr)
-			c := Point{Row: b.Row - dc, Column: b.Column + dr}
-			d := Point{Row: a.Row - dc, Column: a.Column + dr}
+			c := utils.Point{Row: b.Row - dc, Column: b.Column + dr}
+			d := utils.Point{Row: a.Row - dc, Column: a.Column + dr}
 			if isTree[c] && isTree[d] {
 				count++
 			}
@@ -40,7 +42,7 @@ func Sol() int {
 }
 
 func SolPart1() int {
-	matrix := NewMatrix(Read())
+	matrix := utils.NewMatrix(Read())
 	rows, _ := matrix.Dimensions()
 	count := 0
 
@@ -55,14 +57,14 @@ func SolPart1() int {
 				if int(float64(row)+d) > rows-1 {
 					break
 				}
-				valOne := matrix.Get(&Point{
+				valOne := matrix.Get(&utils.Point{
 					Row:    int(float64(row) + d),
 					Column: idxesFound[i],
 				})
 				if valOne != '#' {
 					continue
 				}
-				valTwo := matrix.Get(&Point{
+				valTwo := matrix.Get(&utils.Point{
 					Row:    int(float64(row) + d),
 					Column: idxesFound[j],
 				})
