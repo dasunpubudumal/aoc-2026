@@ -24,6 +24,19 @@ const (
 	Backspace
 )
 
+var operationName = map[OperationCode]string{
+	Append:    "Append",
+	Mutliply:  "Multiply",
+	Divide:    "Divide",
+	Replace:   "Replace",
+	Oct:       "Oct",
+	Backspace: "Backspace",
+}
+
+func (oc OperationCode) String() string {
+	return operationName[oc]
+}
+
 type Machine struct {
 	value string
 }
@@ -36,6 +49,10 @@ func NewMachine() *Machine {
 
 func (m *Machine) SetValue(value string) {
 	m.value = value
+}
+
+func (m *Machine) ResetValue() {
+	m.value = "0"
 }
 
 func (m *Machine) PerformAll(operations []*Operation) {
@@ -112,6 +129,35 @@ func (m *Machine) backspace() string {
 		return "0"
 	}
 	return m.GetValue()[:len(m.GetValue())-1]
+}
+
+func (m *Machine) GetRawOperations(operations []*Operation) string {
+	var sb strings.Builder
+	for _, op := range operations {
+		sb.WriteString(m.GetRawOperation(op))
+	}
+	return sb.String()
+}
+
+func (m *Machine) GetRawOperation(operation *Operation) string {
+	switch operation.Code {
+	case Append:
+		return fmt.Sprintf("[%s]", operation.Digit)
+	case Mutliply:
+		return fmt.Sprintf("[*%s]", operation.Digit)
+	case Divide:
+		return fmt.Sprintf("[/%s]", operation.Digit)
+	case Replace:
+		v := strings.Split(operation.Digit, ",")
+		l, r := v[0], v[1]
+		return fmt.Sprintf("[%s->%s]", l, r)
+	case Oct:
+		return "[oct]"
+	case Backspace:
+		return "[bksp]"
+	default:
+		return ""
+	}
 }
 
 func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
