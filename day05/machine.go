@@ -71,21 +71,19 @@ func (m *Machine) Perform(operations string) int {
 	if err != nil {
 		fmt.Println("Error!")
 	}
-	for _, op := range ops {
-		fmt.Printf("%s\n", op.Digit)
-	}
-	performLocal := func(operations []*Operation) {
+	performLocal := func(operations []*Operation, displayPrint bool) {
 		m.performAll(operations)
 		out, _ := strconv.Atoi(m.GetValue())
 		_, ok := outputs[out]
 		if !ok {
 			outputs[out] = true
-			val, _ := strconv.Atoi(m.GetValue())
-			displayOutputs[val] = m.getRawOperations(operations)
+			if displayPrint {
+				val, _ := strconv.Atoi(m.GetValue())
+				displayOutputs[val] = m.getRawOperations(operations)
+			}
 		}
 		m.resetValue()
 	}
-
 	sortAndPrintDisplayedOutputs := func(displayedOutputs map[int]string) {
 		keys := make([]int, 0, len(displayOutputs))
 		for k := range displayOutputs {
@@ -108,27 +106,13 @@ func (m *Machine) Perform(operations string) int {
 		return total
 	}
 
-	// // One by one combinations
-	if len(ops) > 0 {
-		genThree := utils.CombinationsWithRep(ops, 1)
-		for _, operations := range genThree {
-			performLocal(operations)
-		}
-	}
+	// lenOfOps := len(ops)
+	lenOfOps := 3
 
-	// Combinations of three items
-	if len(ops) > 2 {
-		genThree := utils.CombinationsWithRep(ops, 2)
-		for _, operations := range genThree {
-			performLocal(operations)
-		}
-	}
-
-	// Combinations of three items
-	if len(ops) > 3 {
-		genThree := utils.CombinationsWithRep(ops, 3)
-		for _, operations := range genThree {
-			performLocal(operations)
+	for j := lenOfOps; j > 0; j-- {
+		gen := utils.CombinationsWithRep(ops, j)
+		for _, operations := range gen {
+			performLocal(operations, false)
 		}
 	}
 
