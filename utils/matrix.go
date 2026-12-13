@@ -1,4 +1,4 @@
-package day03
+package utils
 
 import (
 	"errors"
