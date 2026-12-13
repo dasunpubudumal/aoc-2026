@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -24,6 +25,82 @@ const (
 )
 
 type Machine struct {
+	Value string
+}
+
+func NewMachine() *Machine {
+	return &Machine{
+		Value: "0",
+	}
+}
+
+func (m *Machine) Perform(operation *Operation) string {
+	switch code := operation.Code; code {
+	case Append:
+		val := m.append(operation.Digit)
+		m.Value = val
+		return val
+	case Mutliply:
+		val := m.multiply(operation.Digit)
+		m.Value = val
+		return val
+	case Divide:
+		val := m.divide(operation.Digit)
+		m.Value = val
+		return val
+	case Replace:
+		d := operation.Digit
+		split := strings.Split(d, ",")
+		one, two := split[0], split[1]
+		val := m.replace(one, two)
+		m.Value = val
+		return val
+	case Oct:
+		val := m.octal()
+		m.Value = val
+		return val
+	case Backspace:
+		val := m.backspace()
+		m.Value = val
+		return val
+	default:
+		return ""
+	}
+}
+
+func (m *Machine) append(digit string) string {
+	if m.Value == "0" {
+		return digit
+	}
+	return fmt.Sprintf("%s%s", m.Value, digit)
+}
+
+func (m *Machine) multiply(digit string) string {
+	value, _ := strconv.Atoi(m.Value)
+	intDigit, _ := strconv.Atoi(digit)
+	return strconv.Itoa(value * intDigit)
+}
+
+func (m *Machine) divide(digit string) string {
+	value, _ := strconv.Atoi(m.Value)
+	intDigit, _ := strconv.Atoi(digit)
+	return strconv.Itoa(value / intDigit)
+}
+
+func (m *Machine) replace(from string, to string) string {
+	return strings.ReplaceAll(m.Value, from, to)
+}
+
+func (m *Machine) octal() string {
+	value, _ := strconv.Atoi(m.Value)
+	return strconv.FormatInt(int64(value), 8)
+}
+
+func (m *Machine) backspace() string {
+	if len(m.Value) == 1 {
+		return "0"
+	}
+	return m.Value[:len(m.Value)-1]
 }
 
 func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
@@ -40,15 +117,16 @@ func (m *Machine) GetOperations(operations string) ([]*Operation, error) {
 }
 
 func (m *Machine) DetectOperation(operation string) (*Operation, error) {
-	appendPattern := regexp.MustCompile(`\[\d\]`)
-	multiplyPattern := regexp.MustCompile(`\[\*\d\]`)
-	dividePattern := regexp.MustCompile(`\[/\d\]`)
+
+	appendPattern := regexp.MustCompile(`\[(\d)\]`)
+	multiplyPattern := regexp.MustCompile(`\[\*(\d)\]`)
+	dividePattern := regexp.MustCompile(`\[/(\d)\]`)
 	replacePattern := regexp.MustCompile(`\[(\d+)->(\d+)\]`)
-	octalPattern := regexp.MustCompile(`\[oct\]`)
-	backspacePattern := regexp.MustCompile(`\[bksp\]`)
+	octalPattern := regexp.MustCompile(`\[(oct)\]`)
+	backspacePattern := regexp.MustCompile(`\[(bksp)\]`)
 
 	if appendPattern.Match([]byte(operation)) {
-		digit := string(appendPattern.FindString(operation))
+		digit := string(appendPattern.FindStringSubmatch(operation)[1])
 		return &Operation{
 			Code:  Append,
 			Digit: digit,
@@ -56,7 +134,7 @@ func (m *Machine) DetectOperation(operation string) (*Operation, error) {
 	}
 
 	if multiplyPattern.Match([]byte(operation)) {
-		digit := string(multiplyPattern.FindString(operation))
+		digit := string(multiplyPattern.FindStringSubmatch(operation)[1])
 		return &Operation{
 			Code:  Mutliply,
 			Digit: digit,
@@ -64,7 +142,7 @@ func (m *Machine) DetectOperation(operation string) (*Operation, error) {
 	}
 
 	if dividePattern.Match([]byte(operation)) {
-		digit := string(dividePattern.FindString(operation))
+		digit := string(dividePattern.FindStringSubmatch(operation)[1])
 		return &Operation{
 			Code:  Divide,
 			Digit: digit,
