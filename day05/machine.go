@@ -69,7 +69,7 @@ func (m *Machine) Perform(operations string) int {
 	displayOutputs := make(map[int]string)
 	ops, err := m.getOperations(Read())
 	if err != nil {
-		fmt.Println("Error!")
+		fmt.Println("Error in getting operations.")
 	}
 	performLocal := func(operations []*Operation, displayPrint bool) {
 		m.performAll(operations)
@@ -84,7 +84,7 @@ func (m *Machine) Perform(operations string) int {
 		}
 		m.resetValue()
 	}
-	sortAndPrintDisplayedOutputs := func(displayedOutputs map[int]string) {
+	sortAndPrintDisplayedOutputs := func() {
 		keys := make([]int, 0, len(displayOutputs))
 		for k := range displayOutputs {
 			keys = append(keys, k)
@@ -116,7 +116,7 @@ func (m *Machine) Perform(operations string) int {
 		}
 	}
 
-	sortAndPrintDisplayedOutputs(displayOutputs)
+	sortAndPrintDisplayedOutputs()
 	return sumOutputs(outputs)
 }
 
